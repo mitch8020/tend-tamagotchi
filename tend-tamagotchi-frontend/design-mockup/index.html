@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#FFE0EC" />
+    <title>Tend Tamagotchi — Home Screen Mockup</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --sky-top: #ffe0ec;
+        --sky-mid: #e3c8ec;
+        --sky-bottom: #c5b3e6;
+        --sun-warm: #ffd5bf;
+        --clay-warm: #ffb5a7;
+        --clay-mid: #f590a0;
+        --clay-cool: #b5c9e8;
+        --ear-inner: #f5a7b8;
+        --button-glass: rgba(255, 255, 255, 0.55);
+        --button-glass-edge: rgba(255, 255, 255, 0.85);
+        --bar-track: rgba(255, 255, 255, 0.38);
+        --bar-track-edge: rgba(255, 255, 255, 0.75);
+        --accent: #ff6b9d;
+        --ink: #3b2e4a;
+        --ink-soft: #6b5e7a;
+        --ink-softer: #9a8eab;
+
+        --fill-hunger: linear-gradient(90deg, #ffc988, #ff9a6b);
+        --fill-happiness: linear-gradient(90deg, #ffb0c8, #ff6b9d);
+        --fill-energy: linear-gradient(90deg, #c6a8f0, #8b6dd6);
+        --fill-cleanliness: linear-gradient(90deg, #a8e1f0, #6bb9d6);
+
+        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+        --shadow-glass:
+          0 1px 0 rgba(255, 255, 255, 0.85) inset,
+          0 -14px 24px rgba(255, 255, 255, 0.18) inset,
+          0 12px 26px -12px rgba(59, 46, 74, 0.32),
+          0 2px 6px -2px rgba(59, 46, 74, 0.18);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100dvh;
+        font-family: "Nunito", system-ui, sans-serif;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        min-height: 100dvh;
+        background: #dccee5;
+        overflow: hidden;
+      }
+
+      .device {
+        position: relative;
+        width: min(100vw, 420px);
+        min-height: 100dvh;
+        padding: 28px 22px 22px;
+        display: flex;
+        flex-direction: column;
+        isolation: isolate;
+        overflow: hidden;
+      }
+
+      /* Dusk-gradient sky ------------------------------------------------ */
+      .sky {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            120% 80% at 50% 18%,
+            var(--sun-warm) 0%,
+            transparent 55%
+          ),
+          linear-gradient(
+            180deg,
+            var(--sky-top) 0%,
+            var(--sky-mid) 55%,
+            var(--sky-bottom) 100%
+          );
+        z-index: -3;
+      }
+
+      /* Soft horizon glow blobs (depth cue) ------------------------------ */
+      .horizon-blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(30px);
+        z-index: -2;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+      .horizon-blob--left {
+        left: -60px;
+        top: 52%;
+        width: 220px;
+        height: 120px;
+        background: radial-gradient(circle, #ffc3d3 0%, transparent 70%);
+      }
+      .horizon-blob--right {
+        right: -80px;
+        top: 38%;
+        width: 260px;
+        height: 140px;
+        background: radial-gradient(circle, #d6b3ea 0%, transparent 70%);
+      }
+
+      /* Grain overlay ---------------------------------------------------- */
+      .grain {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        pointer-events: none;
+        opacity: 0.055;
+        mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
+      }
+
+      /* Top bar: pet name + mood ---------------------------------------- */
+      .header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        text-align: center;
+        animation: fadeDown 700ms var(--ease-soft) both;
+      }
+
+      .header__eyebrow {
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-softer);
+        margin-bottom: 2px;
+      }
+
+      .pet-name {
+        font-family: "Caveat Brush", cursive;
+        font-size: 52px;
+        line-height: 0.95;
+        color: var(--ink);
+        letter-spacing: 0.01em;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      .mood-bubble {
+        margin-top: 6px;
+        padding: 7px 18px 8px;
+        border-radius: 999px;
+        background: var(--button-glass);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.85) inset,
+          0 8px 20px -10px rgba(59, 46, 74, 0.25);
+        font-family: "Caveat Brush", cursive;
+        font-size: 22px;
+        color: var(--ink);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        animation: popIn 600ms var(--spring) both;
+        animation-delay: 320ms;
+      }
+      .mood-bubble::after {
+        content: "";
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: inherit;
+        border-radius: 2px;
+        transform: translateY(14px) rotate(45deg);
+        box-shadow: inherit;
+      }
+
+      /* Pet stage -------------------------------------------------------- */
+      .stage {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        min-height: 240px;
+        margin-top: 4px;
+      }
+
+      .pet-shadow {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        width: 150px;
+        height: 22px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(59, 46, 74, 0.32) 0%,
+          transparent 70%
+        );
+        transform: translateX(-50%);
+        filter: blur(2px);
+        animation: shadowBreath 2.4s ease-in-out infinite;
+      }
+
+      .pet {
+        width: 248px;
+        height: 248px;
+        animation:
+          petEnter 900ms var(--spring) both,
+          breathe 2.4s ease-in-out 900ms infinite;
+        transform-origin: 50% 80%;
+      }
+
+      /* Stat panel ------------------------------------------------------- */
+      .stats {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 18px 18px;
+        border-radius: 22px;
+        background: var(--button-glass);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--shadow-glass);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        margin: 8px 0 18px;
+      }
+
+      .stat {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        gap: 2px 8px;
+        align-items: center;
+        opacity: 0;
+        animation: statIn 620ms var(--spring) forwards;
+      }
+      .stat:nth-child(1) {
+        animation-delay: 520ms;
+      }
+      .stat:nth-child(2) {
+        animation-delay: 600ms;
+      }
+      .stat:nth-child(3) {
+        animation-delay: 680ms;
+      }
+      .stat:nth-child(4) {
+        animation-delay: 760ms;
+      }
+
+      .stat__label {
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .stat__icon {
+        font-size: 13px;
+        filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.6));
+      }
+      .stat__value {
+        justify-self: end;
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .stat__track {
+        grid-column: 1 / -1;
+        position: relative;
+        height: 11px;
+        border-radius: 999px;
+        background: var(--bar-track);
+        box-shadow:
+          0 1px 0 var(--bar-track-edge) inset,
+          0 -1px 0 rgba(59, 46, 74, 0.05) inset;
+        overflow: hidden;
+      }
+      .stat__fill {
+        position: absolute;
+        inset: 1px 1px 1px 1px;
+        width: 0;
+        border-radius: 999px;
+        transform-origin: left center;
+        animation: fillTo var(--fill-duration, 900ms) var(--spring) forwards;
+        animation-delay: var(--fill-delay, 700ms);
+      }
+      .stat__fill::after {
+        content: "";
+        position: absolute;
+        top: 1px;
+        left: 8%;
+        right: 8%;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.65),
+          transparent
+        );
+      }
+
+      .stat[data-alert="true"] .stat__value {
+        color: var(--accent);
+      }
+      .stat[data-alert="true"] .stat__track {
+        box-shadow:
+          0 1px 0 var(--bar-track-edge) inset,
+          0 0 0 1.5px rgba(255, 107, 157, 0.55);
+        animation: alertPulse 1.6s ease-in-out infinite;
+      }
+
+      /* Care action row -------------------------------------------------- */
+      .actions {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        padding-bottom: 6px;
+      }
+
+      .care-btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        background: var(--button-glass);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 14px 6px 12px;
+        border-radius: 22px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-height: 82px;
+        color: var(--ink);
+        box-shadow: var(--shadow-glass);
+        transition:
+          transform 180ms var(--spring),
+          box-shadow 180ms var(--ease-soft),
+          background 180ms var(--ease-soft);
+        opacity: 0;
+        animation: btnIn 620ms var(--spring) forwards;
+        position: relative;
+      }
+      .care-btn:nth-child(1) {
+        animation-delay: 820ms;
+      }
+      .care-btn:nth-child(2) {
+        animation-delay: 880ms;
+      }
+      .care-btn:nth-child(3) {
+        animation-delay: 940ms;
+      }
+      .care-btn:nth-child(4) {
+        animation-delay: 1000ms;
+      }
+
+      .care-btn:hover {
+        background: rgba(255, 255, 255, 0.68);
+      }
+      .care-btn:active {
+        transform: scale(0.94);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.75) inset,
+          0 4px 10px -4px rgba(59, 46, 74, 0.2);
+      }
+      .care-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .care-btn__icon {
+        font-size: 26px;
+        line-height: 1;
+        filter: drop-shadow(0 2px 2px rgba(59, 46, 74, 0.15));
+      }
+      .care-btn__label {
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+
+      /* Animations ------------------------------------------------------- */
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.03);
+        }
+      }
+      @keyframes shadowBreath {
+        0%,
+        100% {
+          transform: translateX(-50%) scale(1);
+          opacity: 0.65;
+        }
+        50% {
+          transform: translateX(-50%) scale(1.08);
+          opacity: 0.45;
+        }
+      }
+      @keyframes petEnter {
+        0% {
+          transform: translateY(24px) scale(0.85);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeDown {
+        0% {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.7);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes statIn {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes btnIn {
+        0% {
+          opacity: 0;
+          transform: translateY(14px) scale(0.92);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @keyframes fillTo {
+        0% {
+          width: 0;
+        }
+        100% {
+          width: var(--fill-pct, 60%);
+        }
+      }
+      @keyframes alertPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 1px 0 var(--bar-track-edge) inset,
+            0 0 0 1.5px rgba(255, 107, 157, 0.4);
+        }
+        50% {
+          box-shadow:
+            0 1px 0 var(--bar-track-edge) inset,
+            0 0 0 2.5px rgba(255, 107, 157, 0.75);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+
+      /* Desktop framing -------------------------------------------------- */
+      @media (min-width: 640px) {
+        body {
+          background:
+            radial-gradient(
+              120% 80% at 50% 0%,
+              #f0e3ec 0%,
+              #c9bcd9 60%,
+              #8a7da0 100%
+            );
+          padding: 40px 20px;
+        }
+        .device {
+          width: 390px;
+          min-height: 760px;
+          max-height: calc(100dvh - 80px);
+          border-radius: 48px;
+          box-shadow:
+            0 30px 80px -20px rgba(59, 46, 74, 0.45),
+            0 8px 24px -8px rgba(59, 46, 74, 0.25),
+            0 0 0 10px rgba(255, 255, 255, 0.12),
+            0 0 0 11px rgba(59, 46, 74, 0.25);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="device" role="main" aria-label="Tend Tamagotchi home screen">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="horizon-blob horizon-blob--left" aria-hidden="true"></div>
+      <div class="horizon-blob horizon-blob--right" aria-hidden="true"></div>
+
+      <!-- Header ---------------------------------------------------------->
+      <header class="header">
+        <div class="header__eyebrow">your companion</div>
+        <h1 class="pet-name">Momo</h1>
+        <div class="mood-bubble" role="status">
+          <span>Content</span>
+          <span aria-hidden="true">☺︎</span>
+        </div>
+      </header>
+
+      <!-- Pet stage ------------------------------------------------------->
+      <section class="stage" aria-label="Pet">
+        <div class="pet-shadow" aria-hidden="true"></div>
+        <svg
+          class="pet"
+          viewBox="0 0 240 240"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Momo the catblob, looking content"
+        >
+          <defs>
+            <!-- Main body clay shading -->
+            <radialGradient
+              id="bodyShade"
+              cx="36%"
+              cy="28%"
+              r="78%"
+              fx="32%"
+              fy="22%"
+            >
+              <stop offset="0%" stop-color="#FFE3D3" />
+              <stop offset="40%" stop-color="#FFB5A7" />
+              <stop offset="82%" stop-color="#F590A0" />
+              <stop offset="100%" stop-color="#B07591" />
+            </radialGradient>
+
+            <!-- Belly highlight -->
+            <radialGradient
+              id="belly"
+              cx="50%"
+              cy="72%"
+              r="40%"
+            >
+              <stop offset="0%" stop-color="#FFD4D0" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#FFD4D0" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Ear inner -->
+            <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F5A7B8" />
+              <stop offset="100%" stop-color="#C37E96" />
+            </linearGradient>
+
+            <!-- Cheek blush -->
+            <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FF88A8" stop-opacity="0.6" />
+              <stop offset="100%" stop-color="#FF88A8" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Eye sparkle -->
+            <radialGradient id="eyeGloss" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="60%" stop-color="#5C4666" />
+              <stop offset="100%" stop-color="#2F1F42" />
+            </radialGradient>
+
+            <!-- Soft cool shadow side -->
+            <linearGradient id="shadowSide" x1="1" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#8A6A8C" stop-opacity="0.38" />
+              <stop offset="55%" stop-color="#8A6A8C" stop-opacity="0" />
+            </linearGradient>
+
+            <!-- Cool rim light -->
+            <linearGradient id="rimCool" x1="1" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#C6D9F0" stop-opacity="0.55" />
+              <stop offset="22%" stop-color="#C6D9F0" stop-opacity="0" />
+            </linearGradient>
+
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+              <feOffset dy="2" />
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="0.35" />
+              </feComponentTransfer>
+              <feMerge>
+                <feMergeNode />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Left ear -->
+          <g transform="translate(74 48)">
+            <path
+              d="M0 28 Q2 -2 22 2 Q28 18 16 38 Z"
+              fill="url(#bodyShade)"
+            />
+            <path
+              d="M6 28 Q8 10 20 8 Q22 22 14 34 Z"
+              fill="url(#earInner)"
+            />
+          </g>
+          <!-- Right ear -->
+          <g transform="translate(166 48) scale(-1 1)">
+            <path
+              d="M0 28 Q2 -2 22 2 Q28 18 16 38 Z"
+              fill="url(#bodyShade)"
+            />
+            <path
+              d="M6 28 Q8 10 20 8 Q22 22 14 34 Z"
+              fill="url(#earInner)"
+            />
+          </g>
+
+          <!-- Main body (soft egg) -->
+          <ellipse
+            cx="120"
+            cy="130"
+            rx="82"
+            ry="82"
+            fill="url(#bodyShade)"
+            filter="url(#softShadow)"
+          />
+          <!-- Cool shadow wash on bottom-right -->
+          <ellipse cx="120" cy="130" rx="82" ry="82" fill="url(#shadowSide)" />
+          <!-- Rim light on bottom-right edge -->
+          <ellipse cx="120" cy="130" rx="82" ry="82" fill="url(#rimCool)" />
+          <!-- Belly highlight -->
+          <ellipse cx="120" cy="160" rx="56" ry="40" fill="url(#belly)" />
+
+          <!-- Cheek blushes -->
+          <ellipse cx="78" cy="148" rx="16" ry="10" fill="url(#blush)" />
+          <ellipse cx="162" cy="148" rx="16" ry="10" fill="url(#blush)" />
+
+          <!-- Eyes -->
+          <g>
+            <ellipse cx="96" cy="122" rx="9" ry="11" fill="url(#eyeGloss)" />
+            <ellipse cx="144" cy="122" rx="9" ry="11" fill="url(#eyeGloss)" />
+            <!-- Highlights -->
+            <circle cx="93" cy="118" r="2.6" fill="#ffffff" />
+            <circle cx="141" cy="118" r="2.6" fill="#ffffff" />
+            <circle cx="99" cy="126" r="1.2" fill="#ffffff" opacity="0.7" />
+            <circle cx="147" cy="126" r="1.2" fill="#ffffff" opacity="0.7" />
+          </g>
+
+          <!-- Mouth (small content smile) -->
+          <path
+            d="M112 146 Q120 152 128 146"
+            stroke="#5C3B4E"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            fill="none"
+          />
+          <!-- Tiny tongue hint -->
+          <ellipse cx="120" cy="149.5" rx="3.2" ry="1.5" fill="#E47B9A" />
+
+          <!-- Little feet -->
+          <ellipse cx="92" cy="210" rx="14" ry="6" fill="#E2839A" />
+          <ellipse cx="148" cy="210" rx="14" ry="6" fill="#E2839A" />
+          <ellipse cx="92" cy="207" rx="12" ry="5" fill="#FFB5A7" />
+          <ellipse cx="148" cy="207" rx="12" ry="5" fill="#FFB5A7" />
+
+          <!-- Tail peek -->
+          <path
+            d="M196 158 Q218 150 214 128 Q210 110 194 118"
+            fill="url(#bodyShade)"
+            stroke="#B07591"
+            stroke-width="0.5"
+            opacity="0.95"
+          />
+        </svg>
+      </section>
+
+      <!-- Stat panel ------------------------------------------------------>
+      <section class="stats" aria-label="Pet condition">
+        <div class="stat" data-alert="false">
+          <div class="stat__label">
+            <span class="stat__icon" aria-hidden="true">🍎</span>Hunger
+          </div>
+          <div class="stat__value">73</div>
+          <div class="stat__track">
+            <div
+              class="stat__fill"
+              style="
+                background: var(--fill-hunger);
+                --fill-pct: 73%;
+                --fill-delay: 700ms;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="stat" data-alert="false">
+          <div class="stat__label">
+            <span class="stat__icon" aria-hidden="true">💖</span>Happiness
+          </div>
+          <div class="stat__value">64</div>
+          <div class="stat__track">
+            <div
+              class="stat__fill"
+              style="
+                background: var(--fill-happiness);
+                --fill-pct: 64%;
+                --fill-delay: 780ms;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="stat" data-alert="true">
+          <div class="stat__label">
+            <span class="stat__icon" aria-hidden="true">⚡</span>Energy
+          </div>
+          <div class="stat__value">28</div>
+          <div class="stat__track">
+            <div
+              class="stat__fill"
+              style="
+                background: linear-gradient(90deg, #ffb0c8, #ff6b9d);
+                --fill-pct: 28%;
+                --fill-delay: 860ms;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div class="stat" data-alert="false">
+          <div class="stat__label">
+            <span class="stat__icon" aria-hidden="true">🫧</span>Cleanliness
+          </div>
+          <div class="stat__value">81</div>
+          <div class="stat__track">
+            <div
+              class="stat__fill"
+              style="
+                background: var(--fill-cleanliness);
+                --fill-pct: 81%;
+                --fill-delay: 940ms;
+              "
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Care actions ---------------------------------------------------->
+      <nav class="actions" aria-label="Care actions">
+        <button class="care-btn" type="button" aria-label="Feed">
+          <span class="care-btn__icon" aria-hidden="true">🍎</span>
+          <span class="care-btn__label">Feed</span>
+        </button>
+        <button class="care-btn" type="button" aria-label="Play">
+          <span class="care-btn__icon" aria-hidden="true">🎾</span>
+          <span class="care-btn__label">Play</span>
+        </button>
+        <button class="care-btn" type="button" aria-label="Clean">
+          <span class="care-btn__icon" aria-hidden="true">🧼</span>
+          <span class="care-btn__label">Clean</span>
+        </button>
+        <button class="care-btn" type="button" aria-label="Rest">
+          <span class="care-btn__icon" aria-hidden="true">💤</span>
+          <span class="care-btn__label">Rest</span>
+        </button>
+      </nav>
+
+      <div class="grain" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>
